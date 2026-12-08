@@ -5,9 +5,9 @@
 <br>
 - Tiara Fazriah Hajar Sero
 <br>
-- Nurchumairah
+- Nur Chumairah
 <br>
 - Asyifah
 <br>
-- Rusnia Jumalia
+- Rusnia Jumallia
 <br>
