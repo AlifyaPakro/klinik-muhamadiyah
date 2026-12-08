@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Http\Requests\Admin\{StoreDoctorRequest, UpdateDoctorRequest, StoreFacilityRequest, UpdateFacilityRequest};
 use App\Models\{Poster, Doctor, DoctorSchedule, Facility, Comment, ActivityLog};
 
 class AdminController extends Controller
@@ -62,14 +63,8 @@ class AdminController extends Controller
         return back()->with('success', 'Poster berhasil dihapus!');
     }
 
-    public function storeDoctor(Request $request)
+    public function storeDoctor(StoreDoctorRequest $request)
     {
-        $request->validate([
-            'nama_lengkap' => 'required|max:120',
-            'spesialisasi' => 'required|max:100',
-            'foto_profil' => 'nullable|image|max:2048'
-        ]);
-
         $path = $request->hasFile('foto_profil') ? $request->file('foto_profil')->store('doctors', 'public') : null;
 
         $docId = \Illuminate\Support\Str::uuid();
@@ -101,17 +96,8 @@ class AdminController extends Controller
         return back()->with('success', 'Data dokter berhasil disimpan!');
     }
 
-    public function updateDoctor(Request $request, $id)
+    public function updateDoctor(UpdateDoctorRequest $request, $id)
     {
-        $request->validate([
-            'nama_lengkap' => 'required|max:120',
-            'spesialisasi' => 'required|max:100',
-            'foto_profil' => 'nullable|image|max:2048',
-            'hari' => 'nullable|in:senin,selasa,rabu,kamis,jumat,sabtu,minggu',
-            'jam_mulai' => 'nullable|required_with:hari',
-            'jam_selesai' => 'nullable|required_with:hari',
-        ]);
-
         $doc = Doctor::findOrFail($id);
 
         if ($request->hasFile('foto_profil')) {
@@ -158,13 +144,8 @@ class AdminController extends Controller
         return back()->with('success', 'Data dokter berhasil dihapus!');
     }
 
-    public function storeFacility(Request $request)
+    public function storeFacility(StoreFacilityRequest $request)
     {
-        $request->validate([
-            'nama_fasilitas' => 'required|max:120',
-            'media_gambar' => 'nullable|image|max:2048'
-        ]);
-
         $path = $request->hasFile('media_gambar') ? $request->file('media_gambar')->store('facilities', 'public') : null;
 
         Facility::create([
@@ -184,13 +165,8 @@ class AdminController extends Controller
         return back()->with('success', 'Fasilitas berhasil ditambahkan!');
     }
 
-    public function updateFacility(Request $request, $id)
+    public function updateFacility(UpdateFacilityRequest $request, $id)
     {
-        $request->validate([
-            'nama_fasilitas' => 'required|max:120',
-            'media_gambar' => 'nullable|image|max:2048'
-        ]);
-
         $fac = Facility::findOrFail($id);
 
         if ($request->hasFile('media_gambar')) {
