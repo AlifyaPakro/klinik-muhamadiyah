@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap');
+@import './skeleton.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-atkinson;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-atkinson font-bold;
+  }
+}
+
+@layer components {
+  /* Neumorphism soft shadows */
+  .shadow-neomorph-sm {
+    box-shadow: -2px -2px 8px rgba(255, 255, 255, 0.5), 2px 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .shadow-neomorph {
+    box-shadow: -5px -5px 15px rgba(255, 255, 255, 0.6), 5px 5px 15px rgba(0, 0, 0, 0.1);
+  }
+  
+  .shadow-neomorph-lg {
+    box-shadow: -8px -8px 20px rgba(255, 255, 255, 0.6), 8px 8px 20px rgba(0, 0, 0, 0.12);
+  }
+  
+  /* Focus states for keyboard navigation */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .focus-ring-teal {
+    @apply focus-ring focus:ring-[#21a698] focus:ring-offset-white;
+  }
+  
+  /* Smooth press interaction */
+  .press-active {
+    @apply active:scale-95 transition-transform duration-150;
+  }
+  
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      @apply !transition-none !animate-none;
+    }
+  }
+}
+
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes clinicFloatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes clinicPulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes clinicSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Muncul bertahap saat di-scroll */
+/* Transisi halus saat di-scroll */
+/* Masking Text & Parallax */
+.text-mask-reveal {
+  overflow: hidden;
+  animation: textMaskReveal 1.5s ease-out forwards;
+}
+
+@keyframes textMaskReveal {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.parallax-img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Page Transition */
+.page-transition {
+  animation: fadeInPage 0.8s ease-in-out;
+}
+
+@keyframes fadeInPage {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Gerak mengambang pelan untuk poster / ilustrasi hero */
+.clinic-float-slow {
+  animation: clinicFloatSlow 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Titik denyut lembut untuk status layanan / jadwal aktif */
+.clinic-status-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: #21a698;
+}
+
+.clinic-status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: #21a698;
+  animation: clinicPulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* Transisi halus saat berpindah poster / tab jadwal */
+.clinic-slide-enter {
+  animation: clinicSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Interaksi kartu & tombol yang menenangkan */
+.clinic-card-interactive {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
+}
+.clinic-card-interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.clinic-card-interactive:active {
+  transform: scale(0.98);
+}
+.clinic-card-interactive:active:not(.focus-visible) {
+  transform: scale(0.95);
+}
+.clinic-card-image {
+  transition: transform 0.3s ease;
+}
+.clinic-card-image:hover {
+  transform: scale(1.05);
+}
+.clinic-card-image:active {
+  transform: scale(0.98);
+}
+
+/* Tombol */
+.clinic-btn {
+  @apply bg-white text-slate-700 font-bold rounded-[14px] shadow-neomorph press-active cursor-pointer inline-flex items-center gap-2;
+}
+.clinic-btn:active {
+  transform: scale(0.98);
+}
+.clinic-btn:active:not(.focus-visible) {
+  transform: scale(0.95);
+}
+
+/* Parallax Inner Container */
+.parallax-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+.parallax-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* Cross-fade & slide transitions */
+.page-transition {
+  animation: fadeInPage 0.8s ease-in-out;
+}
+
+/* Hormati preferensi hemat gerak pengguna */
+@media (prefers-reduced-motion: reduce) {
+  .clinic-reveal,
+  .clinic-reveal.is-visible,
+  .clinic-slide-enter,
+  .clinic-card-interactive,
+  .clinic-btn-press {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .clinic-float-slow,
+  .clinic-status-dot::after {
+    animation: none !important;
+  }
+}
