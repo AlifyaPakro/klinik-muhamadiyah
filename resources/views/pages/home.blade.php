@@ -56,20 +56,55 @@
                 </div>
 
                 <div class="lg:col-span-6 relative">
-                    <div
-                        class="relative z-10 p-4 bg-white rounded-[14px] shadow-neomorph-lg border border-slate-50 clinic-float-slow">
+                    <div class="relative z-10 p-4 bg-white rounded-[14px] shadow-neomorph-lg border border-slate-50 clinic-float-slow"
+                         x-data="{ 
+                            active: 0, 
+                            count: {{ $posters->count() }},
+                            loop() { 
+                                if(this.count > 1) {
+                                    setInterval(() => { this.active = (this.active + 1) % this.count }, 5000) 
+                                }
+                            } 
+                         }" 
+                         x-init="loop()">
+                        
                         @if ($posters->count() > 0)
-                            <div class="aspect-[4/3] rounded-[14px] overflow-hidden">
-                                <img src="{{ asset('storage/' . $posters->first()->file_gambar) }}" alt="Banner"
-                                    class="w-full h-full object-cover">
+                            <div class="aspect-[4/3] rounded-[14px] overflow-hidden relative bg-slate-100">
+                                @foreach($posters as $index => $p)
+                                    <div x-show="active === {{ $index }}" 
+                                         x-transition:enter="transition ease-out duration-1000"
+                                         x-transition:enter-start="opacity-0 transform scale-105"
+                                         x-transition:enter-end="opacity-100 transform scale-100"
+                                         x-transition:leave="transition ease-in duration-1000"
+                                         x-transition:leave-start="opacity-100"
+                                         x-transition:leave-end="opacity-0"
+                                         class="absolute inset-0">
+                                        <img src="{{ asset('storage/' . $p->file_gambar) }}" 
+                                             alt="{{ $p->judul }}"
+                                             class="w-full h-full object-cover">
+                                        
+                                        @if($p->judul)
+                                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 via-black/20 to-transparent">
+                                            <p class="text-white font-bold text-lg drop-shadow-md">{{ $p->judul }}</p>
+                                        </div>
+                                        @endif
+                                    </div>
+                                @endforeach
                             </div>
+                            
+                            @if($posters->count() > 1)
+                                <div class="flex justify-center gap-2 mt-4">
+                                    @foreach($posters as $index => $p)
+                                        <button @click="active = {{ $index }}" 
+                                                :class="active === {{ $index }} ? 'bg-[#21a698] w-6' : 'bg-slate-200 w-2'"
+                                                class="h-2 rounded-full transition-all duration-300 focus:outline-none"></button>
+                                    @endforeach
+                                </div>
+                            @endif
                         @else
-                            <div
-                                class="aspect-[4/3] bg-slate-50 rounded-[14px] flex flex-col items-center justify-center p-8 text-center">
-                                <svg class="w-24 h-24 text-slate-200 mb-4" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            <div class="aspect-[4/3] bg-slate-50 rounded-[14px] flex flex-col items-center justify-center p-8 text-center">
+                                <svg class="w-24 h-24 text-slate-200 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                                 </svg>
                                 <p class="text-slate-400 font-bold">Klinik Muhammadiyah Ende</p>
                             </div>
